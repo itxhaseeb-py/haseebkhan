@@ -571,6 +571,32 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
+<!-- fakerx-upgrade -->
+<style>
+:root{--ink:#050b08;--surface:#0a1510;--surface-2:#10201a;--line:#1b3128;--line-strong:#2c5041;
+--text:#eaf5ef;--soft:#c3d8cd;--muted:#8fa99c;--violet:#34e39a;--violet-soft:rgba(52,227,154,.10);
+--violet-edge:rgba(52,227,154,.35);--mint:#8dffc9}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(52,227,154,.14),transparent),var(--ink)}
+header{background:rgba(5,11,8,.84)}
+.btn-primary:hover{background:#6ff0b8}
+.hero-panel{background:#07110c;box-shadow:0 30px 80px #0008,0 0 60px rgba(52,227,154,.12)}
+.card,.skill-card,.project-card{background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);
+transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover,.skill-card:hover,.project-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0007}
+.featured{grid-column:1/-1;border-color:var(--violet-edge)}
+.pf-visual{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center;
+margin:20px 0;padding:28px 18px;border-radius:14px;background:var(--ink);border:1px solid var(--line);font-family:var(--code);font-size:.85rem}
+.pf-visual b{padding:12px 6px;border:1px solid var(--violet-edge);border-radius:10px;color:var(--violet);font-weight:400}
+.big{font:800 clamp(4rem,12vw,8rem)/1 var(--display);color:var(--violet);text-shadow:0 0 40px rgba(52,227,154,.35)}
+.path{border-left:2px solid var(--line-strong);padding-left:26px;display:grid;gap:18px}
+.path li{position:relative}.path li::before{content:"";position:absolute;left:-33px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--violet)}
+.path li.next::before{background:var(--ink);border:2px solid var(--violet)}.path small{color:var(--muted);margin-left:8px}
+.js .reveal{opacity:0;transform:translateY(20px);transition:.6s}.js .reveal.in{opacity:1;transform:none}
+.menu{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--text);padding:6px 14px}
+@media(max-width:680px){header>nav,.nav-inner{flex-direction:row!important;flex-wrap:wrap;align-items:center!important}
+.js .menu{display:block}.js header .nav-links{display:none}.js header.open .nav-links{display:flex;flex-direction:column;align-items:flex-start}
+header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -638,16 +664,10 @@
                         </span>
                     </h1>
 
-                    <p class="hero-description">
-                        I'm Haseeb Khan, also known as Mr Faker. I build
-                        practical applications using Python, automation,
-                        AI integrations, and backend technologies. Through
-                        hands-on projects and continuous learning, I'm
-                        working toward a career in software engineering
-                        and cybersecurity.
-                    </p>
+                    <p class="hero-description">I'm Haseeb Khan, also known as Mr Faker: an AI Engineering Learner, Python Developer, Full-Stack Developer and Automation Engineer. I build full-stack applications and automation, and my long-term goal is to become a professional AI Engineer.</p>
 
                     <div class="hero-buttons">
+<a href="https://github.com/itxhaseeb-py" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/haseebkhan-cybersecurity/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="/projects" class="btn btn-primary">
                             Explore My Projects →
                         </a>
@@ -658,6 +678,7 @@
                     </div>
 
                     <div class="hero-tags">
+<span class="tag">AI Engineering Learner</span><span class="tag">Full-Stack Developer</span>
                         <span class="tag">Python Developer</span>
                         <span class="tag">AI Automation</span>
                         <span class="tag">Backend Development</span>
@@ -938,6 +959,8 @@
 
 
                 <div class="projects-grid">
+<article class="project-card featured"><span class="project-label">Full-stack application</span><h3>ProjectFlow</h3><p>My full-stack application, connecting a web frontend with backend services.</p><div class="pf-visual" aria-hidden="true"><b>Frontend</b><span>⇄</span><b>Backend</b><span>⇄</span><b>Database</b></div><div class="project-links"><a class="btn btn-primary" href="https://project-flow-frontend-chi.vercel.app/login" target="_blank" rel="noopener noreferrer">Open live app</a></div></article>
+
 
                     <article class="project-card">
                         <span class="project-label">
@@ -1047,7 +1070,10 @@
              CAREER DIRECTION
         ========================== -->
 
-        <section class="section">
+        <section><div class="container"><div class="section-label">AI engineering</div><h2>AI foundations in practice</h2><div class="grid"><article class="card"><h3>Foundations</h3><div class="tags"><span>AI fundamentals</span><span>Machine learning</span><span>Deep learning</span><span>Neural networks</span></div></article><article class="card"><h3>LLM integration</h3><div class="tags"><span>AI APIs</span><span>Prompts and responses</span><span>Ollama</span><span>Python integration</span></div></article><article class="card"><h3>Applied AI</h3><div class="tags"><span>AI automation</span><span>Document processing</span><span>RAG fundamentals</span></div></article></div></div></section>
+<section><div class="container"><div class="section-label">Problem solving</div><h2>Data structures and algorithms</h2><p class="big">100+</p><p class="section-description">DSA problems solved, with core theory studied.</p><div class="tags"><span>Arrays</span><span>Strings</span><span>Hashing</span><span>Sets</span><span>Sorting</span><span>Two pointers</span><span>Recursion</span><span>Binary search</span></div></div></section>
+<section><div class="container"><div class="section-label">Journey</div><h2>Engineering path</h2><ol class="path"><li class="">Python development<small>Completed</small></li><li class="">Backend and API engineering<small>Completed</small></li><li class="">Full-stack development<small>Completed</small></li><li class="">Database engineering<small>Studied and applied</small></li><li class="">AI and machine learning fundamentals<small>Completed</small></li><li class="next">Deep learning<small>Revising</small></li><li class="next">LLM engineering<small>Upcoming</small></li></ol></div></section>
+<section class="section">
             <div class="container">
 
                 <div class="career-card">
@@ -1136,6 +1162,17 @@
         </div>
     </footer>
 
+<script>
+(()=>{document.documentElement.classList.add('js');
+const h=document.querySelector('header'),row=h&&(h.querySelector('.nav-inner')||h.querySelector('nav'));
+if(row){const b=document.createElement('button');b.className='menu';b.type='button';b.textContent='Menu';
+b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',h.classList.toggle('open'));
+row.insertBefore(b,row.children[1]||null);}
+if(!('IntersectionObserver' in window))return;
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.05});
+document.querySelectorAll('main section:not(.hero) .card,.skill-card,.project-card,.section-heading,.path li').forEach(el=>{el.classList.add('reveal');o.observe(el);});
+})();
+</script>
 </body>
 </html>
 
