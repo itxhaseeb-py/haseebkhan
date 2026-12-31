@@ -1,58 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Haseeb Khan - FakerX</title>
+    <meta name="theme-color" content="#050b08">
 
-        <meta name="theme-color" content="#0a0a10">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
     <style>
-        /* ===== TOKENS: change the look of the whole site here ===== */
         :root {
-            --ink: #0a0a10;
-            --surface: #12121b;
-            --surface-2: #191927;
-            --line: #262638;
-            --line-strong: #3a3856;
-            --text: #eceaf6;
-            --soft: #c9c7da;
-            --muted: #9a98b0;
-            --violet: #a58bff;
-            --violet-soft: rgba(165, 139, 255, 0.12);
-            --violet-edge: rgba(165, 139, 255, 0.35);
-            --mint: #66f0c8;
-            --amber: #ffbf69;
+            --ink: #050b08;
+            --surface: #0a1510;
+            --surface-2: #10201a;
+            --line: #1b3128;
+            --line-strong: #2c5041;
+            --text: #eaf5ef;
+            --soft: #c3d8cd;
+            --muted: #8fa99c;
+            --accent: #34e39a;
+            --accent-bright: #8dffc9;
+            --accent-soft: rgba(52,227,154,.10);
+            --accent-edge: rgba(52,227,154,.35);
             --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
             --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
             --code: "JetBrains Mono", Consolas, monospace;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
-
         body {
-            position: relative;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            background: var(--ink);
+            position: relative;
+            overflow-x: hidden;
+            background:
+                radial-gradient(900px 500px at 85% -5%, rgba(52,227,154,.14), transparent),
+                var(--ink);
             color: var(--text);
             font-family: var(--body);
             font-size: 1.02rem;
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
         }
-
-        /* faint grid that fades out below the first screen */
         body::before {
             content: "";
             position: absolute;
-            inset: 0 0 auto 0;
+            inset: 0 0 auto;
             height: 680px;
             z-index: -1;
             pointer-events: none;
@@ -60,396 +57,187 @@
                 linear-gradient(var(--line) 1px, transparent 1px),
                 linear-gradient(90deg, var(--line) 1px, transparent 1px);
             background-size: 56px 56px;
-            opacity: 0.35;
+            opacity: .28;
             -webkit-mask-image: linear-gradient(#000, transparent);
             mask-image: linear-gradient(#000, transparent);
         }
-
-        ::selection { background: var(--violet); color: var(--ink); }
-
+        ::selection { background: var(--accent); color: var(--ink); }
         a { color: inherit; text-decoration: none; }
-
-        a:focus-visible {
-            outline: 2px solid var(--violet);
-            outline-offset: 3px;
-            border-radius: 6px;
+        a:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent-bright);
+            outline-offset: 4px;
+            border-radius: 7px;
         }
-
-        img { max-width: 100%; display: block; }
         ul { list-style: none; }
         main { flex: 1; }
-
         .container { width: min(1120px, 91%); margin-inline: auto; }
-        .accent, h1 span, h2 span { color: var(--violet); }
+        h1, h2, h3 { font-family: var(--display); color: var(--text); }
+        h1 {
+            margin: 20px 0 24px;
+            font-size: clamp(2.7rem, 7vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            line-height: 1.02;
+        }
+        h1 span { color: var(--accent); }
+        h2 {
+            margin-bottom: 14px;
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -.03em;
+            line-height: 1.12;
+        }
+        h3 { font-size: 1.18rem; font-weight: 650; letter-spacing: -.01em; }
 
-        /* ===== HEADER ===== */
+        /* Header and navigation */
         header {
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(10, 10, 16, 0.82);
+            background: rgba(5,11,8,.86);
             -webkit-backdrop-filter: blur(14px);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--line);
         }
-
-        header > nav, .nav-inner {
+        header > nav {
             min-height: 72px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
         }
-
         .logo {
             font-family: var(--display);
             font-size: 1.4rem;
             font-weight: 800;
-            letter-spacing: -0.03em;
+            letter-spacing: -.03em;
             white-space: nowrap;
         }
-
-        .logo span { color: var(--violet); }
-
-        .nav-links { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
         .nav-links a {
             display: block;
             padding: 7px 15px;
             border-radius: 999px;
             color: var(--muted);
-            font-size: 0.93rem;
+            font-size: .93rem;
             font-weight: 500;
-            transition: color 0.2s, background 0.2s;
+            transition: color .25s ease, background .25s ease, border-color .25s ease;
         }
-
         .nav-links a:hover { color: var(--text); }
-        .nav-links a.active { color: var(--violet); background: var(--violet-soft); }
-
+        .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
         .nav-links a.nav-contact {
             margin-left: 8px;
             color: var(--text);
             border: 1px solid var(--line-strong);
         }
-        .nav-links a.nav-contact:hover { border-color: var(--violet); color: var(--violet); }
-        .nav-links a.nav-contact.active { background: var(--violet); border-color: var(--violet); color: var(--ink); }
+        .nav-links a.nav-contact:hover { border-color: var(--accent); color: var(--accent); }
+        .menu {
+            display: none;
+            padding: 7px 14px;
+            border: 1px solid var(--line-strong);
+            border-radius: 9px;
+            background: transparent;
+            color: var(--text);
+            font: inherit;
+            cursor: pointer;
+        }
 
-        /* ===== SMALL LABELS ===== */
-        .eyebrow,
-        .section-label,
-        .project-label,
-        .project-number,
-        .hero > .container > .tag {
+        /* Hero */
+        .hero { padding-block: 96px 56px; }
+        .eyebrow, .project-number {
             display: inline-block;
             padding: 5px 14px;
-            border: 1px solid var(--violet-edge);
+            border: 1px solid var(--accent-edge);
             border-radius: 999px;
-            background: var(--violet-soft);
-            color: var(--violet);
-            font-size: 0.8rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: .8rem;
             font-weight: 600;
-            letter-spacing: 0.02em;
+            letter-spacing: .02em;
             line-height: 1.5;
         }
-
-        .section-label { margin-bottom: 16px; }
-
-        /* ===== HEADINGS ===== */
-        h1, h2, h3 { font-family: var(--display); color: var(--text); }
-
-        h1 {
-            font-size: clamp(2.7rem, 7vw, 5rem);
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1.02;
-            margin: 20px 0 24px;
-        }
-
-        h2 {
-            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            line-height: 1.12;
-            margin-bottom: 14px;
-        }
-
-        h3 { font-size: 1.18rem; font-weight: 650; letter-spacing: -0.01em; }
-
-        /* ===== HERO (all pages) ===== */
-        .hero { padding-block: 96px 56px; }
-
-        .hero p,
-        .hero-description {
+        .hero p {
             max-width: 64ch;
             color: var(--muted);
             font-size: 1.12rem;
         }
-
-        .hero-layout {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 56px;
-            align-items: center;
-            padding-block: 8px;
+        @keyframes settle {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+        .hero > * { animation: settle .8s cubic-bezier(.2,.7,.2,1) both; }
+        .hero > :nth-child(2) { animation-delay: .08s; }
+        .hero > :nth-child(3) { animation-delay: .16s; }
 
-        .profile-photo {
-            width: 108px;
-            height: 108px;
-            margin-bottom: 30px;
-            border-radius: 50%;
-            background: var(--surface-2);
-            border: 2px solid var(--violet);
-            box-shadow: 0 0 0 6px var(--violet-soft);
-            overflow: hidden;
-        }
-        .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
-
-        .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 30px; }
-
-        .hero-tags, .tags, .project-tech { display: flex; flex-wrap: wrap; gap: 8px; }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: var(--muted);
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-        .back-link:hover { color: var(--violet); }
-
-        /* one orchestrated moment: the hero settles in on load */
-        @keyframes settle { from { opacity: 0; transform: translateY(16px); } }
-        .hero-content > *, .hero > .container > *, .hero.container > *, .hero-panel {
-            animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-        }
-        .hero-content > :nth-child(2), .hero > .container > :nth-child(2), .hero.container > :nth-child(2) { animation-delay: 0.08s; }
-        .hero-content > :nth-child(3), .hero > .container > :nth-child(3), .hero.container > :nth-child(3) { animation-delay: 0.16s; }
-        .hero-content > :nth-child(n+4), .hero > .container > :nth-child(n+4), .hero.container > :nth-child(n+4) { animation-delay: 0.24s; }
-        .hero-panel { animation-delay: 0.3s; }
-
-        /* ===== CHIPS ===== */
-        .tag,
-        .tags span,
-        .hero-tags span,
-        .project-tech span {
-            display: inline-block;
-            padding: 4px 13px;
-            border: 1px solid var(--line-strong);
-            border-radius: 999px;
-            background: var(--surface-2);
-            color: var(--soft);
-            font-size: 0.82rem;
-            font-weight: 500;
-            line-height: 1.6;
-        }
-
-        .tags a span { transition: border-color 0.2s, color 0.2s; }
-        .tags a:hover span { border-color: var(--violet); color: var(--violet); }
-
-        /* ===== BUTTONS ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 13px 24px;
-            border: 1px solid transparent;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.96rem;
-            transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn-primary { background: var(--violet); color: var(--ink); }
-        .btn-primary:hover { background: #bba8ff; }
-        .btn-secondary { border-color: var(--line-strong); color: var(--text); }
-        .btn-secondary:hover { border-color: var(--violet); color: var(--violet); }
-
-        /* ===== CODE PANEL (home) ===== */
-        .hero-panel {
-            padding-bottom: 22px;
-            background: #0d0d16;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-            font-family: var(--code);
-            font-size: 0.92rem;
-            overflow: hidden;
-        }
-
-        .panel-top {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            padding: 14px 18px;
-            border-bottom: 1px solid var(--line);
-            background: var(--surface);
-        }
-        .dot { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
-        .dot:nth-child(2) { background: #febc2e; }
-        .dot:nth-child(3) { background: #28c840; }
-        .panel-title { margin-left: 12px; color: var(--muted); font-size: 0.82rem; }
-
-        .panel-top + .code-line { margin-top: 18px; }
-        .code-line { padding: 0 24px; line-height: 1.95; color: var(--text); }
-        .code-key { color: var(--violet); }
-        .code-string { color: var(--mint); }
-        .code-value { color: var(--amber); }
-
-        .panel-status {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 20px 24px 0;
-            padding-top: 16px;
-            border-top: 1px dashed var(--line-strong);
-            color: var(--muted);
-            font-family: var(--body);
-            font-size: 0.86rem;
-        }
-        .status-light {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--mint);
-            box-shadow: 0 0 10px var(--mint);
-        }
-
-        /* ===== SECTIONS ===== */
+        /* Projects */
         main section + section { border-top: 1px solid var(--line); }
-        main section { padding-block: 84px; }
-        main .hero { padding-block: 96px 56px; }
-        main .hero + section, main .hero + .projects { border-top: 0; padding-top: 24px; }
-        main .hero-layout-wrap { padding-block: 0; }
-        section.hero:has(.hero-layout) { padding-block: 88px 72px; }
-
-        .section-heading { max-width: 720px; margin-bottom: 44px; }
-        .section-heading .eyebrow { margin-bottom: 16px; }
-        .section-heading p, .section-description { color: var(--muted); max-width: 60ch; }
-        .section-description { margin: 0 0 36px; }
-        .section-action { margin-top: 40px; }
-
-        .intro { max-width: 70ch; }
-        .intro p { margin-bottom: 18px; color: var(--soft); font-size: 1.06rem; }
-        .intro .tags { margin-top: 26px; }
-
-        /* intro strip (home) */
-        main section.intro-strip { padding-block: 0; background: var(--surface); }
-        .intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-        .intro-item { padding: 36px 32px; border-left: 1px solid var(--line); }
-        .intro-item:first-child { border-left: 0; padding-left: 0; }
-        .intro-item h3 { font-size: 1.5rem; margin-bottom: 6px; color: var(--violet); }
-        .intro-item p { color: var(--muted); }
-
-        /* ===== CARDS ===== */
-        .card, .skill-card, .project-card, .about-note, .career-card, .contact-box {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 30px;
-            transition: border-color 0.25s;
-        }
-        .card:hover, .skill-card:hover, .project-card:hover { border-color: var(--violet-edge); }
-
-        .grid, .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-
-        .icon, .skill-icon {
-            width: 48px;
-            height: 48px;
+        .projects { position: relative; padding-block: 24px 84px; }
+        .project-grid {
             display: grid;
-            place-items: center;
-            border: 1px solid var(--violet-edge);
-            border-radius: 13px;
-            background: var(--violet-soft);
-            font-size: 1.35rem;
-            line-height: 1;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            perspective: 1200px;
         }
-        .skill-icon { color: var(--violet); font-family: var(--display); font-size: 0.95rem; font-weight: 700; }
-
-        .card h3, .skill-card h3 { margin: 20px 0 8px; }
-        .card:not(:has(.icon)) h3 { margin-top: 0; }
-        .card p, .skill-card p { color: var(--muted); font-size: 0.97rem; }
-        .card .tags { margin-top: 20px; }
-
-        .level {
-            display: block;
-            margin-top: 18px;
-            color: var(--muted);
-            font-size: 0.84rem;
-            font-weight: 500;
-        }
-        .level::before {
-            content: "";
-            display: inline-block;
-            width: 7px;
-            height: 7px;
-            margin-right: 9px;
-            border-radius: 50%;
-            background: var(--mint);
-            vertical-align: middle;
-        }
-
-        .note, .notice {
-            margin-top: 30px;
-            padding: 18px 24px;
-            border-left: 3px solid var(--violet);
-            border-radius: 0 12px 12px 0;
-            background: var(--violet-soft);
-            color: var(--soft);
-        }
-
-        /* home: about + career + closing call */
-        .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start; }
-        .about-text p { color: var(--soft); margin-bottom: 18px; max-width: 60ch; }
-        .about-text .btn { margin-top: 10px; }
-        .about-note h3 { margin-bottom: 8px; }
-        .about-note p { color: var(--muted); }
-
-        .career-card {
+        .project-card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 32px;
-            padding: 44px;
-            background: var(--surface-2);
+            flex-direction: column;
+            padding: 40px;
+            border: 1px solid rgba(52,227,154,.13);
+            border-radius: 18px;
+            background: linear-gradient(145deg, #10221a, #09130e 75%);
+            box-shadow: 0 12px 35px rgba(0,0,0,.18);
+            transition:
+                transform .4s cubic-bezier(.2,.7,.2,1),
+                border-color .35s ease,
+                box-shadow .35s ease,
+                opacity .7s ease;
         }
-        .career-card > div { max-width: 640px; }
-        .career-card h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; margin: 14px 0 12px; }
-        .career-card p { color: var(--muted); }
-
-        .contact-box, .contact .container {
-            max-width: 100%;
-            padding: 64px 32px;
-            text-align: center;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 24px;
+        .project-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(
+                500px circle at var(--mx,50%) var(--my,0%),
+                rgba(52,227,154,.13),
+                transparent 55%
+            );
+            transition: opacity .35s ease;
         }
-        .contact-box { border-radius: 24px; }
-        .contact-box p, .contact p { max-width: 56ch; margin: 0 auto 28px; color: var(--muted); }
-        .contact-box .eyebrow, .contact .eyebrow { margin-bottom: 18px; }
-        .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-
-        /* ===== PROJECTS ===== */
-        .project-card { display: flex; flex-direction: column; }
-        .project-card h3 { margin: 16px 0 10px; font-size: 1.3rem; }
-        .project-card > p { color: var(--muted); }
-        .project-tech { margin-top: auto; padding-top: 22px; }
-
-        .project-grid { display: grid; gap: 28px; }
-        .project-grid .project-card { padding: 40px; }
-        .project-grid .project-card h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 18px 0 14px; }
-        .project-grid .project-card h3 {
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(52,227,154,.48);
+            box-shadow: 0 25px 55px rgba(0,0,0,.35), 0 0 35px rgba(52,227,154,.07);
+        }
+        .project-card:hover::before { opacity: 1; }
+        .project-card h2 {
+            margin: 18px 0 14px;
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            transition: color .3s ease;
+        }
+        .project-card:hover h2 { color: var(--accent-bright); }
+        .project-card > p, .description { color: var(--muted); }
+        .description { max-width: 72ch; }
+        .project-card h3 {
             margin: 28px 0 12px;
             color: var(--text);
-            font-size: 0.95rem;
+            font-size: .95rem;
             font-weight: 650;
         }
-        .project-grid .description { max-width: 72ch; color: var(--muted); }
-        .project-grid .tags { margin-top: 0; }
-
+        .project-number {
+            transition: background .3s ease, border-color .3s ease, transform .3s ease;
+        }
+        .project-card:hover .project-number {
+            background: rgba(52,227,154,.16);
+            border-color: rgba(52,227,154,.5);
+            transform: translateY(-2px);
+        }
         .features { columns: 2; column-gap: 40px; }
         .features li {
             position: relative;
@@ -457,150 +245,203 @@
             margin-bottom: 10px;
             break-inside: avoid;
             color: var(--soft);
-            font-size: 0.96rem;
+            font-size: .96rem;
         }
         .features li::before {
             content: "";
             position: absolute;
             left: 0;
-            top: 0.62em;
+            top: .62em;
             width: 8px;
             height: 8px;
             border-radius: 2px;
-            background: var(--violet);
+            background: var(--accent);
+        }
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tags span {
+            display: inline-block;
+            padding: 4px 13px;
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            background: var(--surface-2);
+            color: var(--soft);
+            font-size: .82rem;
+            font-weight: 500;
+            line-height: 1.6;
+            transition: transform .25s ease, border-color .25s ease, color .25s ease, background .25s ease;
+        }
+        .tags span:hover {
+            transform: translateY(-3px);
+            color: var(--accent-bright);
+            border-color: var(--accent);
+            background: rgba(52,227,154,.12);
         }
         .project-links { margin-top: 32px; }
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+            padding: 13px 24px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            font-size: .96rem;
+            font-weight: 600;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+        }
+        .btn:hover { transform: translateY(-3px); }
+        .btn-primary { background: var(--accent); color: var(--ink); }
+        .btn-primary:hover { background: #6ff0b8; box-shadow: 0 10px 28px rgba(52,227,154,.15); }
+        .btn-secondary { border-color: var(--line-strong); color: var(--text); }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+        .project-links .btn::after {
+            content: "";
+            position: absolute;
+            top: -80%;
+            left: -55%;
+            width: 35%;
+            height: 260%;
+            transform: rotate(25deg);
+            background: rgba(255,255,255,.2);
+            transition: left .6s ease;
+        }
+        .project-links .btn:hover::after { left: 130%; }
 
-        /* ===== CONTACT PAGE ===== */
-        main:has(.contact-card) .hero { text-align: center; }
-        main:has(.contact-card) .hero p { margin-inline: auto; }
+        /* Featured ProjectFlow card */
+        .project-card.featured {
+            grid-column: 1 / -1;
+            border-color: rgba(52,227,154,.35);
+            background:
+                radial-gradient(ellipse at 85% 10%, rgba(52,227,154,.13), transparent 55%),
+                linear-gradient(145deg,#10251a,#08130d);
+            box-shadow: 0 18px 55px rgba(0,0,0,.25);
+        }
+        .project-card.featured:hover {
+            box-shadow: 0 28px 65px rgba(0,0,0,.4), 0 0 45px rgba(52,227,154,.12);
+        }
+        .pf-visual {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 28px 18px;
+            overflow: hidden;
+            border: 1px solid rgba(52,227,154,.2);
+            border-radius: 14px;
+            background: linear-gradient(135deg,#07110c,#10231a);
+            text-align: center;
+            font-family: var(--code);
+            font-size: .85rem;
+        }
+        .pf-visual b {
+            padding: 12px 6px;
+            border: 1px solid var(--accent-edge);
+            border-radius: 10px;
+            color: var(--accent);
+            font-weight: 400;
+            transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+        .pf-visual b:hover {
+            transform: translateY(-5px);
+            background: rgba(52,227,154,.1);
+            box-shadow: 0 0 20px rgba(52,227,154,.12);
+        }
 
-        .contact-section { padding-block: 24px 90px; }
-        .contact-card {
-            max-width: 720px;
-            margin-inline: auto;
-            padding: 44px;
-            background: var(--surface);
+        /* Contact section */
+        .contact { padding-block: 0 84px; }
+        .contact .container {
+            position: relative;
+            overflow: hidden;
+            max-width: 100%;
+            padding: 64px 32px;
             border: 1px solid var(--line);
             border-radius: 24px;
-        }
-        .profile { text-align: center; padding-bottom: 30px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
-        .avatar {
-            width: 92px;
-            height: 92px;
-            display: grid;
-            place-items: center;
-            margin: 0 auto 16px;
-            border: 2px solid var(--violet);
-            border-radius: 50%;
-            box-shadow: 0 0 0 6px var(--violet-soft);
-            background: var(--surface-2);
-            color: var(--violet);
-            font-family: var(--display);
-            font-size: 1.7rem;
-            font-weight: 800;
-        }
-        .profile h2 { font-size: 1.8rem; margin-bottom: 2px; }
-        .nickname { color: var(--violet); font-weight: 500; }
-
-        .details { display: grid; gap: 12px; }
-        .detail {
-            padding: 16px 22px;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            background: var(--surface-2);
-            overflow-wrap: anywhere;
-        }
-        .detail-label { display: block; margin-bottom: 2px; color: var(--muted); font-size: 0.84rem; }
-        .detail-value { font-weight: 600; font-size: 1.04rem; }
-        .detail-value a { color: var(--violet); }
-        .detail-value a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-        .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
-        .contact-card .note {
-            margin: 24px 0 0;
-            padding: 0;
-            border: 0;
-            background: none;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(52,227,154,.12), transparent 65%),
+                #0a1510;
             text-align: center;
-            color: var(--muted);
-            font-size: 0.9rem;
+            transition: border-color .3s ease, box-shadow .3s ease;
         }
+        .contact .container:hover {
+            border-color: rgba(52,227,154,.35);
+            box-shadow: 0 20px 55px rgba(0,0,0,.25);
+        }
+        .contact p {
+            max-width: 56ch;
+            margin: 0 auto 28px;
+            color: var(--muted);
+        }
+        .contact .eyebrow { margin-bottom: 18px; }
+        .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-        /* ===== FOOTER ===== */
+        /* Footer */
         footer {
             padding: 36px 0;
             border-top: 1px solid var(--line);
-            text-align: center;
             color: var(--muted);
-            font-size: 0.9rem;
+            text-align: center;
+            font-size: .9rem;
         }
-        footer span { color: var(--violet); }
-        .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; text-align: left; }
-        .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
-        .footer-links a:hover { color: var(--violet); }
+        footer span { color: var(--accent); }
 
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 960px) {
-            .hero-layout, .about-grid { grid-template-columns: 1fr; gap: 40px; }
-            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        /* Scroll reveal: only project cards are observed by the script */
+        .js .project-card.reveal {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        .js .project-card.reveal.in {
+            opacity: 1;
+            transform: translateY(0);
         }
 
+        @media (max-width: 760px) {
+            .project-grid { grid-template-columns: 1fr; }
+            .project-card.featured { grid-column: auto; }
+            .project-card { padding: 30px; }
+            .project-card:hover { transform: translateY(-3px); }
+            .pf-visual { gap: 12px; }
+        }
         @media (max-width: 680px) {
-            header > nav, .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 0 10px; min-height: 0; }
-            .nav-links { margin-left: -12px; }
+            header > nav { flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 12px; }
+            .menu { display: block; }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 8px 0 4px;
+            }
+            header.open .nav-links { display: flex; }
+            .nav-links a { padding: 8px 12px; }
             .nav-links a.nav-contact { margin-left: 0; }
-            main section { padding-block: 60px; }
-            main .hero, section.hero:has(.hero-layout) { padding-block: 52px 36px; }
-            .grid, .projects-grid, .skills-grid, .intro-grid { grid-template-columns: 1fr; }
-            .intro-item, .intro-item:first-child { padding: 26px 0; border-left: 0; border-top: 1px solid var(--line); }
-            .intro-item:first-child { border-top: 0; }
+            .hero { padding-block: 60px 42px; }
+            .projects { padding-top: 12px; }
             .features { columns: 1; }
-            .card, .skill-card, .project-card, .about-note, .career-card, .contact-card, .project-grid .project-card { padding: 24px; }
-            .contact-box, .contact .container { padding: 44px 22px; }
-            .footer-inner { flex-direction: column; align-items: flex-start; }
+            .project-card { padding: 25px; }
+            .pf-visual { grid-template-columns: 1fr; }
+            .contact .container { padding: 44px 22px; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
+            .js .project-card.reveal { opacity: 1; transform: none; }
         }
     </style>
-<!-- fakerx-upgrade -->
-<style>
-:root{--ink:#050b08;--surface:#0a1510;--surface-2:#10201a;--line:#1b3128;--line-strong:#2c5041;
---text:#eaf5ef;--soft:#c3d8cd;--muted:#8fa99c;--violet:#34e39a;--violet-soft:rgba(52,227,154,.10);
---violet-edge:rgba(52,227,154,.35);--mint:#8dffc9}
-body{background:radial-gradient(900px 500px at 85% -5%,rgba(52,227,154,.14),transparent),var(--ink)}
-header{background:rgba(5,11,8,.84)}
-.btn-primary:hover{background:#6ff0b8}
-.hero-panel{background:#07110c;box-shadow:0 30px 80px #0008,0 0 60px rgba(52,227,154,.12)}
-.card,.skill-card,.project-card{background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);
-transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover,.skill-card:hover,.project-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0007}
-.featured{grid-column:1/-1;border-color:var(--violet-edge)}
-.pf-visual{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center;
-margin:20px 0;padding:28px 18px;border-radius:14px;background:var(--ink);border:1px solid var(--line);font-family:var(--code);font-size:.85rem}
-.pf-visual b{padding:12px 6px;border:1px solid var(--violet-edge);border-radius:10px;color:var(--violet);font-weight:400}
-.big{font:800 clamp(4rem,12vw,8rem)/1 var(--display);color:var(--violet);text-shadow:0 0 40px rgba(52,227,154,.35)}
-.path{border-left:2px solid var(--line-strong);padding-left:26px;display:grid;gap:18px}
-.path li{position:relative}.path li::before{content:"";position:absolute;left:-33px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--violet)}
-.path li.next::before{background:var(--ink);border:2px solid var(--violet)}.path small{color:var(--muted);margin-left:8px}
-.js .reveal{opacity:0;transform:translateY(20px);transition:.6s}.js .reveal.in{opacity:1;transform:none}
-.menu{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--text);padding:6px 14px}
-@media(max-width:680px){header>nav,.nav-inner{flex-direction:row!important;flex-wrap:wrap;align-items:center!important}
-.js .menu{display:block}.js header .nav-links{display:none}.js header.open .nav-links{display:flex;flex-direction:column;align-items:flex-start}
-header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
-</style>
 </head>
 
 <body>
-
 <header>
     <nav class="container">
         <a href="/" class="logo" aria-label="FakerX home">FAKER<span>X</span></a>
 
-        <ul class="nav-links">
+        <button class="menu" type="button" aria-expanded="false" aria-controls="site-navigation">
+            Menu
+        </button>
+
+        <ul class="nav-links" id="site-navigation">
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/Skills">Skills</a></li>
@@ -626,15 +467,22 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
 
     <section class="projects container">
         <div class="project-grid">
-<article class="project-card featured"><span class="project-number">Full-stack application</span><h2>ProjectFlow</h2><p>My full-stack application, connecting a web frontend with backend services.</p><div class="pf-visual" aria-hidden="true"><b>Frontend</b><span>⇄</span><b>Backend</b><span>⇄</span><b>Database</b></div><div class="project-links"><a class="btn btn-primary" href="https://project-flow-frontend-chi.vercel.app/login" target="_blank" rel="noopener noreferrer">Open live app</a></div></article>
-
+            <article class="project-card featured">
+                <span class="project-number">Full-stack application</span>
+                <h2>ProjectFlow</h2>
+                <p>My full-stack application, connecting a web frontend with backend services.</p>
+                <div class="pf-visual" aria-hidden="true">
+                    <b>Frontend</b><span>⇄</span><b>Backend</b><span>⇄</span><b>Database</b>
+                </div>
+                <div class="project-links">
+                    <a class="btn btn-primary" href="https://project-flow-frontend-chi.vercel.app/login" target="_blank" rel="noopener noreferrer">Open live app</a>
+                </div>
+            </article>
 
             <!-- PROJECT 1: WHATSAPP AI AGENT -->
             <article class="project-card">
                 <div class="project-number">PROJECT 01 · AI AUTOMATION</div>
-
                 <h2>FakerX WhatsApp AI Agent</h2>
-
                 <p class="description">
                     An AI-powered WhatsApp assistant that receives messages,
                     searches a knowledge base for relevant information,
@@ -642,7 +490,6 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     WhatsApp Cloud API. It also supports conversation storage
                     and human handoff when a person needs to take over.
                 </p>
-
                 <h3>Key Features</h3>
                 <ul class="features">
                     <li>WhatsApp Cloud API integration and Flask webhooks</li>
@@ -652,32 +499,20 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     <li>Human handoff and API error handling</li>
                     <li>Environment variables for sensitive credentials</li>
                 </ul>
-
                 <h3>Technologies</h3>
                 <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Flask</span>
-                    <span class="tag">WhatsApp Cloud API</span>
-                    <span class="tag">LLMs</span>
-                    <span class="tag">SQLite</span>
-                    <span class="tag">PDF Processing</span>
+                    <span>Python</span><span>Flask</span><span>WhatsApp Cloud API</span>
+                    <span>LLMs</span><span>SQLite</span><span>PDF Processing</span>
                 </div>
-
                 <div class="project-links">
-                    <a class="btn btn-primary"
-                       href="https://github.com/itxhaseeb-py/fakerx-whatsapp-agent"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code ↗
-                    </a>
+                    <a class="btn btn-primary" href="https://github.com/itxhaseeb-py/fakerx-whatsapp-agent" target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
                 </div>
             </article>
 
             <!-- PROJECT 2: SELENIUM AUTOMATION -->
             <article class="project-card">
                 <div class="project-number">PROJECT 02 · WEB AUTOMATION</div>
-
                 <h2>FakerX Selenium Automation</h2>
-
                 <p class="description">
                     An end-to-end browser automation project that automates
                     an online shopping workflow. It searches for a product,
@@ -685,7 +520,6 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     checks cart information, completes checkout fields,
                     and verifies the final result.
                 </p>
-
                 <h3>Key Features</h3>
                 <ul class="features">
                     <li>Automated product search and selection</li>
@@ -695,38 +529,26 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     <li>DOM inspection using BeautifulSoup</li>
                     <li>Exception handling, debugging, and screenshots</li>
                 </ul>
-
                 <h3>Technologies</h3>
                 <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Selenium</span>
-                    <span class="tag">BeautifulSoup</span>
-                    <span class="tag">WebDriver</span>
-                    <span class="tag">HTML / DOM</span>
+                    <span>Python</span><span>Selenium</span><span>BeautifulSoup</span>
+                    <span>WebDriver</span><span>HTML / DOM</span>
                 </div>
-
                 <div class="project-links">
-                    <a class="btn btn-primary"
-                       href="https://github.com/itxhaseeb-py/FakerX-Selenium-Automation"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code ↗
-                    </a>
+                    <a class="btn btn-primary" href="https://github.com/itxhaseeb-py/FakerX-Selenium-Automation" target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
                 </div>
             </article>
 
             <!-- PROJECT 3: BANK MANAGEMENT -->
             <article class="project-card">
                 <div class="project-number">PROJECT 03 · PYTHON / OOP</div>
-
                 <h2>Python Bank Management System</h2>
-
                 <p class="description">
                     A command-line banking application built with Python
                     and object-oriented programming. It models basic
                     banking operations and separates account-related
                     responsibilities into classes.
                 </p>
-
                 <h3>Key Features</h3>
                 <ul class="features">
                     <li>Create bank accounts with generated account numbers</li>
@@ -736,31 +558,20 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     <li>Check balances and display account details</li>
                     <li>Search for and manage accounts</li>
                 </ul>
-
                 <h3>Technologies</h3>
                 <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">OOP</span>
-                    <span class="tag">Classes & Objects</span>
-                    <span class="tag">Encapsulation</span>
-                    <span class="tag">CLI</span>
+                    <span>Python</span><span>OOP</span><span>Classes &amp; Objects</span>
+                    <span>Encapsulation</span><span>CLI</span>
                 </div>
-
                 <div class="project-links">
-                    <a class="btn btn-primary"
-                       href="https://github.com/itxhaseeb-py/Python-Bank-Management-System"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code ↗
-                    </a>
+                    <a class="btn btn-primary" href="https://github.com/itxhaseeb-py/Python-Bank-Management-System" target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
                 </div>
             </article>
 
             <!-- PROJECT 4: API AUTOMATION -->
             <article class="project-card">
                 <div class="project-number">PROJECT 04 · API AUTOMATION</div>
-
                 <h2>FakerX API Automation</h2>
-
                 <p class="description">
                     A modular Python application that retrieves product
                     data from an external API, validates the response,
@@ -768,7 +579,6 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     JSON and CSV formats. It includes retry handling,
                     structured logging, and error management.
                 </p>
-
                 <h3>Key Features</h3>
                 <ul class="features">
                     <li>HTTP requests using a reusable Requests session</li>
@@ -778,26 +588,15 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                     <li>Raw and processed data saved separately</li>
                     <li>JSON/CSV export and application logging</li>
                 </ul>
-
                 <h3>Technologies</h3>
                 <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Requests</span>
-                    <span class="tag">REST APIs</span>
-                    <span class="tag">JSON</span>
-                    <span class="tag">CSV</span>
-                    <span class="tag">Logging</span>
+                    <span>Python</span><span>Requests</span><span>REST APIs</span>
+                    <span>JSON</span><span>CSV</span><span>Logging</span>
                 </div>
-
                 <div class="project-links">
-                    <a class="btn btn-primary"
-                       href="https://github.com/itxhaseeb-py/FakerX-API-Automation"
-                       target="_blank" rel="noopener noreferrer">
-                        View Source Code ↗
-                    </a>
+                    <a class="btn btn-primary" href="https://github.com/itxhaseeb-py/FakerX-API-Automation" target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
                 </div>
             </article>
-
         </div>
     </section>
 
@@ -805,25 +604,14 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
         <div class="container">
             <div class="eyebrow">Let's Connect</div>
             <h2>Interested in My Work?</h2>
-
             <p>
                 Visit my GitHub profile to explore my code and follow
                 my development journey. You can also connect with me
                 on LinkedIn for professional updates and opportunities.
             </p>
-
             <div class="contact-links">
-                <a class="btn btn-primary"
-                   href="https://github.com/itxhaseeb-py"
-                   target="_blank" rel="noopener noreferrer">
-                    GitHub Profile ↗
-                </a>
-
-                <a class="btn btn-secondary"
-                   href="https://www.linkedin.com/in/haseebkhan-cybersecurity/"
-                   target="_blank" rel="noopener noreferrer">
-                    LinkedIn Profile ↗
-                </a>
+                <a class="btn btn-primary" href="https://github.com/itxhaseeb-py" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+                <a class="btn btn-secondary" href="https://www.linkedin.com/in/haseebkhan-cybersecurity/" target="_blank" rel="noopener noreferrer">LinkedIn Profile ↗</a>
             </div>
         </div>
     </section>
@@ -834,14 +622,46 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
 </footer>
 
 <script>
-(()=>{document.documentElement.classList.add('js');
-const h=document.querySelector('header'),row=h&&(h.querySelector('.nav-inner')||h.querySelector('nav'));
-if(row){const b=document.createElement('button');b.className='menu';b.type='button';b.textContent='Menu';
-b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',h.classList.toggle('open'));
-row.insertBefore(b,row.children[1]||null);}
-if(!('IntersectionObserver' in window))return;
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.05});
-document.querySelectorAll('main section:not(.hero) .card,.skill-card,.project-card,.section-heading,.path li').forEach(el=>{el.classList.add('reveal');o.observe(el);});
+(() => {
+    const header = document.querySelector('header');
+    const menuButton = document.querySelector('.menu');
+
+    if (header && menuButton) {
+        menuButton.addEventListener('click', () => {
+            const isOpen = header.classList.toggle('open');
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+
+    const cards = document.querySelectorAll('.project-card');
+
+    cards.forEach(card => {
+        card.addEventListener('pointermove', event => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+        });
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        cards.forEach(card => {
+            card.classList.add('reveal');
+            observer.observe(card);
+        });
+    }
 })();
 </script>
 </body>

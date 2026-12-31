@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,17 +8,16 @@
     <meta name="description"
           content="Explore Mr Faker's Python automation, AI integration, backend, database, API, and developing cybersecurity skills.">
 
-        <meta name="theme-color" content="#0a0a10">
+    <meta name="theme-color" content="#0a0a10">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <style>
-        /* ===== TOKENS: change the look of the whole site here ===== */
         :root {
             --ink: #0a0a10;
             --surface: #12121b;
             --surface-2: #191927;
-            --line: #262638;
+            --line: #1d1d5c;
             --line-strong: #3a3856;
             --text: #eceaf6;
             --soft: #c9c7da;
@@ -35,7 +33,6 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html { scroll-behavior: smooth; }
 
         body {
@@ -51,7 +48,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* faint grid that fades out below the first screen */
         body::before {
             content: "";
             position: absolute;
@@ -69,23 +65,14 @@
         }
 
         ::selection { background: var(--violet); color: var(--ink); }
-
         a { color: inherit; text-decoration: none; }
-
-        a:focus-visible {
-            outline: 2px solid var(--violet);
-            outline-offset: 3px;
-            border-radius: 6px;
-        }
-
+        a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
         img { max-width: 100%; display: block; }
         ul { list-style: none; }
         main { flex: 1; }
-
         .container { width: min(1120px, 91%); margin-inline: auto; }
         .accent, h1 span, h2 span { color: var(--violet); }
 
-        /* ===== HEADER ===== */
         header {
             position: sticky;
             top: 0;
@@ -111,9 +98,7 @@
             letter-spacing: -0.03em;
             white-space: nowrap;
         }
-
         .logo span { color: var(--violet); }
-
         .nav-links { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 
         .nav-links a {
@@ -125,10 +110,8 @@
             font-weight: 500;
             transition: color 0.2s, background 0.2s;
         }
-
         .nav-links a:hover { color: var(--text); }
         .nav-links a.active { color: var(--violet); background: var(--violet-soft); }
-
         .nav-links a.nav-contact {
             margin-left: 8px;
             color: var(--text);
@@ -137,11 +120,7 @@
         .nav-links a.nav-contact:hover { border-color: var(--violet); color: var(--violet); }
         .nav-links a.nav-contact.active { background: var(--violet); border-color: var(--violet); color: var(--ink); }
 
-        /* ===== SMALL LABELS ===== */
-        .eyebrow,
-        .section-label,
-        .project-label,
-        .project-number,
+        .eyebrow, .section-label, .project-label, .project-number,
         .hero > .container > .tag {
             display: inline-block;
             padding: 5px 14px;
@@ -154,12 +133,9 @@
             letter-spacing: 0.02em;
             line-height: 1.5;
         }
-
         .section-label { margin-bottom: 16px; }
 
-        /* ===== HEADINGS ===== */
         h1, h2, h3 { font-family: var(--display); color: var(--text); }
-
         h1 {
             font-size: clamp(2.7rem, 7vw, 5rem);
             font-weight: 800;
@@ -167,7 +143,6 @@
             line-height: 1.02;
             margin: 20px 0 24px;
         }
-
         h2 {
             font-size: clamp(1.8rem, 3.6vw, 2.6rem);
             font-weight: 700;
@@ -175,19 +150,14 @@
             line-height: 1.12;
             margin-bottom: 14px;
         }
-
         h3 { font-size: 1.18rem; font-weight: 650; letter-spacing: -0.01em; }
 
-        /* ===== HERO (all pages) ===== */
         .hero { padding-block: 96px 56px; }
-
-        .hero p,
-        .hero-description {
+        .hero p, .hero-description {
             max-width: 64ch;
             color: var(--muted);
             font-size: 1.12rem;
         }
-
         .hero-layout {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -195,7 +165,6 @@
             align-items: center;
             padding-block: 8px;
         }
-
         .profile-photo {
             width: 108px;
             height: 108px;
@@ -207,9 +176,7 @@
             overflow: hidden;
         }
         .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
-
         .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 30px; }
-
         .hero-tags, .tags, .project-tech { display: flex; flex-wrap: wrap; gap: 8px; }
 
         .back-link {
@@ -221,7 +188,6 @@
         }
         .back-link:hover { color: var(--violet); }
 
-        /* one orchestrated moment: the hero settles in on load */
         @keyframes settle { from { opacity: 0; transform: translateY(16px); } }
         .hero-content > *, .hero > .container > *, .hero.container > *, .hero-panel {
             animation: settle 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -231,11 +197,7 @@
         .hero-content > :nth-child(n+4), .hero > .container > :nth-child(n+4), .hero.container > :nth-child(n+4) { animation-delay: 0.24s; }
         .hero-panel { animation-delay: 0.3s; }
 
-        /* ===== CHIPS ===== */
-        .tag,
-        .tags span,
-        .hero-tags span,
-        .project-tech span {
+        .tag, .tags span, .hero-tags span, .project-tech span {
             display: inline-block;
             padding: 4px 13px;
             border: 1px solid var(--line-strong);
@@ -246,11 +208,9 @@
             font-weight: 500;
             line-height: 1.6;
         }
-
         .tags a span { transition: border-color 0.2s, color 0.2s; }
         .tags a:hover span { border-color: var(--violet); color: var(--violet); }
 
-        /* ===== BUTTONS ===== */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -268,7 +228,6 @@
         .btn-secondary { border-color: var(--line-strong); color: var(--text); }
         .btn-secondary:hover { border-color: var(--violet); color: var(--violet); }
 
-        /* ===== CODE PANEL (home) ===== */
         .hero-panel {
             padding-bottom: 22px;
             background: #0d0d16;
@@ -279,7 +238,6 @@
             font-size: 0.92rem;
             overflow: hidden;
         }
-
         .panel-top {
             display: flex;
             align-items: center;
@@ -292,13 +250,11 @@
         .dot:nth-child(2) { background: #febc2e; }
         .dot:nth-child(3) { background: #28c840; }
         .panel-title { margin-left: 12px; color: var(--muted); font-size: 0.82rem; }
-
         .panel-top + .code-line { margin-top: 18px; }
         .code-line { padding: 0 24px; line-height: 1.95; color: var(--text); }
         .code-key { color: var(--violet); }
         .code-string { color: var(--mint); }
         .code-value { color: var(--amber); }
-
         .panel-status {
             display: flex;
             align-items: center;
@@ -318,25 +274,21 @@
             box-shadow: 0 0 10px var(--mint);
         }
 
-        /* ===== SECTIONS ===== */
         main section + section { border-top: 1px solid var(--line); }
         main section { padding-block: 84px; }
         main .hero { padding-block: 96px 56px; }
         main .hero + section, main .hero + .projects { border-top: 0; padding-top: 24px; }
         main .hero-layout-wrap { padding-block: 0; }
         section.hero:has(.hero-layout) { padding-block: 88px 72px; }
-
         .section-heading { max-width: 720px; margin-bottom: 44px; }
         .section-heading .eyebrow { margin-bottom: 16px; }
         .section-heading p, .section-description { color: var(--muted); max-width: 60ch; }
         .section-description { margin: 0 0 36px; }
         .section-action { margin-top: 40px; }
-
         .intro { max-width: 70ch; }
         .intro p { margin-bottom: 18px; color: var(--soft); font-size: 1.06rem; }
         .intro .tags { margin-top: 26px; }
 
-        /* intro strip (home) */
         main section.intro-strip { padding-block: 0; background: var(--surface); }
         .intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
         .intro-item { padding: 36px 32px; border-left: 1px solid var(--line); }
@@ -344,7 +296,6 @@
         .intro-item h3 { font-size: 1.5rem; margin-bottom: 6px; color: var(--violet); }
         .intro-item p { color: var(--muted); }
 
-        /* ===== CARDS ===== */
         .card, .skill-card, .project-card, .about-note, .career-card, .contact-box {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -353,7 +304,6 @@
             transition: border-color 0.25s;
         }
         .card:hover, .skill-card:hover, .project-card:hover { border-color: var(--violet-edge); }
-
         .grid, .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
         .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
@@ -369,12 +319,10 @@
             line-height: 1;
         }
         .skill-icon { color: var(--violet); font-family: var(--display); font-size: 0.95rem; font-weight: 700; }
-
         .card h3, .skill-card h3 { margin: 20px 0 8px; }
         .card:not(:has(.icon)) h3 { margin-top: 0; }
         .card p, .skill-card p { color: var(--muted); font-size: 0.97rem; }
         .card .tags { margin-top: 20px; }
-
         .level {
             display: block;
             margin-top: 18px;
@@ -392,7 +340,6 @@
             background: var(--mint);
             vertical-align: middle;
         }
-
         .note, .notice {
             margin-top: 30px;
             padding: 18px 24px;
@@ -402,13 +349,11 @@
             color: var(--soft);
         }
 
-        /* home: about + career + closing call */
         .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start; }
         .about-text p { color: var(--soft); margin-bottom: 18px; max-width: 60ch; }
         .about-text .btn { margin-top: 10px; }
         .about-note h3 { margin-bottom: 8px; }
         .about-note p { color: var(--muted); }
-
         .career-card {
             display: flex;
             flex-wrap: wrap;
@@ -421,7 +366,6 @@
         .career-card > div { max-width: 640px; }
         .career-card h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.03em; margin: 14px 0 12px; }
         .career-card p { color: var(--muted); }
-
         .contact-box, .contact .container {
             max-width: 100%;
             padding: 64px 32px;
@@ -435,24 +379,16 @@
         .contact-box .eyebrow, .contact .eyebrow { margin-bottom: 18px; }
         .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-        /* ===== PROJECTS ===== */
         .project-card { display: flex; flex-direction: column; }
         .project-card h3 { margin: 16px 0 10px; font-size: 1.3rem; }
         .project-card > p { color: var(--muted); }
         .project-tech { margin-top: auto; padding-top: 22px; }
-
         .project-grid { display: grid; gap: 28px; }
         .project-grid .project-card { padding: 40px; }
         .project-grid .project-card h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 18px 0 14px; }
-        .project-grid .project-card h3 {
-            margin: 28px 0 12px;
-            color: var(--text);
-            font-size: 0.95rem;
-            font-weight: 650;
-        }
+        .project-grid .project-card h3 { margin: 28px 0 12px; color: var(--text); font-size: 0.95rem; font-weight: 650; }
         .project-grid .description { max-width: 72ch; color: var(--muted); }
         .project-grid .tags { margin-top: 0; }
-
         .features { columns: 2; column-gap: 40px; }
         .features li {
             position: relative;
@@ -474,10 +410,8 @@
         }
         .project-links { margin-top: 32px; }
 
-        /* ===== CONTACT PAGE ===== */
         main:has(.contact-card) .hero { text-align: center; }
         main:has(.contact-card) .hero p { margin-inline: auto; }
-
         .contact-section { padding-block: 24px 90px; }
         .contact-card {
             max-width: 720px;
@@ -505,7 +439,6 @@
         }
         .profile h2 { font-size: 1.8rem; margin-bottom: 2px; }
         .nickname { color: var(--violet); font-weight: 500; }
-
         .details { display: grid; gap: 12px; }
         .detail {
             padding: 16px 22px;
@@ -518,7 +451,6 @@
         .detail-value { font-weight: 600; font-size: 1.04rem; }
         .detail-value a { color: var(--violet); }
         .detail-value a:hover { text-decoration: underline; text-underline-offset: 4px; }
-
         .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
         .contact-card .note {
             margin: 24px 0 0;
@@ -530,7 +462,6 @@
             font-size: 0.9rem;
         }
 
-        /* ===== FOOTER ===== */
         footer {
             padding: 36px 0;
             border-top: 1px solid var(--line);
@@ -543,12 +474,10 @@
         .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
         .footer-links a:hover { color: var(--violet); }
 
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 960px) {
             .hero-layout, .about-grid { grid-template-columns: 1fr; gap: 40px; }
             .skills-grid { grid-template-columns: repeat(2, 1fr); }
         }
-
         @media (max-width: 680px) {
             header > nav, .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 0 10px; min-height: 0; }
             .nav-links { margin-left: -12px; }
@@ -563,46 +492,216 @@
             .contact-box, .contact .container { padding: 44px 22px; }
             .footer-inner { flex-direction: column; align-items: flex-start; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
-<!-- fakerx-upgrade -->
-<style>
-:root{--ink:#050b08;--surface:#0a1510;--surface-2:#10201a;--line:#1b3128;--line-strong:#2c5041;
---text:#eaf5ef;--soft:#c3d8cd;--muted:#8fa99c;--violet:#34e39a;--violet-soft:rgba(52,227,154,.10);
---violet-edge:rgba(52,227,154,.35);--mint:#8dffc9}
-body{background:radial-gradient(900px 500px at 85% -5%,rgba(52,227,154,.14),transparent),var(--ink)}
-header{background:rgba(5,11,8,.84)}
-.btn-primary:hover{background:#6ff0b8}
-.hero-panel{background:#07110c;box-shadow:0 30px 80px #0008,0 0 60px rgba(52,227,154,.12)}
-.card,.skill-card,.project-card{background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);
-transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover,.skill-card:hover,.project-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #0007}
-.featured{grid-column:1/-1;border-color:var(--violet-edge)}
-.pf-visual{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;text-align:center;
-margin:20px 0;padding:28px 18px;border-radius:14px;background:var(--ink);border:1px solid var(--line);font-family:var(--code);font-size:.85rem}
-.pf-visual b{padding:12px 6px;border:1px solid var(--violet-edge);border-radius:10px;color:var(--violet);font-weight:400}
-.big{font:800 clamp(4rem,12vw,8rem)/1 var(--display);color:var(--violet);text-shadow:0 0 40px rgba(52,227,154,.35)}
-.path{border-left:2px solid var(--line-strong);padding-left:26px;display:grid;gap:18px}
-.path li{position:relative}.path li::before{content:"";position:absolute;left:-33px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--violet)}
-.path li.next::before{background:var(--ink);border:2px solid var(--violet)}.path small{color:var(--muted);margin-left:8px}
-.js .reveal{opacity:0;transform:translateY(20px);transition:.6s}.js .reveal.in{opacity:1;transform:none}
-.menu{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--text);padding:6px 14px}
-@media(max-width:680px){header>nav,.nav-inner{flex-direction:row!important;flex-wrap:wrap;align-items:center!important}
-.js .menu{display:block}.js header .nav-links{display:none}.js header.open .nav-links{display:flex;flex-direction:column;align-items:flex-start}
-header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
-</style>
+
+    <!-- Existing FakerX green theme -->
+    <style>
+        :root {
+            --ink: #050b08;
+            --surface: #0a1510;
+            --surface-2: #10201a;
+            --line: #1b3128;
+            --line-strong: #2c5041;
+            --text: #eaf5ef;
+            --soft: #c3d8cd;
+            --muted: #8fa99c;
+            --violet: #34e39a;
+            --violet-soft: rgba(52,227,154,.10);
+            --violet-edge: rgba(52,227,154,.35);
+            --mint: #8dffc9;
+        }
+        body { background: radial-gradient(900px 500px at 85% -5%,rgba(52,227,154,.14),transparent),var(--ink); }
+        header { background: rgba(5,11,8,.84); }
+        .btn-primary:hover { background: #6ff0b8; }
+        .hero-panel { background: #07110c; box-shadow: 0 30px 80px #0008,0 0 60px rgba(52,227,154,.12); }
+        .card, .skill-card, .project-card {
+            background: linear-gradient(160deg,var(--surface-2),var(--surface) 55%);
+            transition: transform .25s,border-color .25s,box-shadow .25s;
+        }
+        .card:hover, .skill-card:hover, .project-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px #0007; }
+        .featured { grid-column: 1/-1; border-color: var(--violet-edge); }
+        .pf-visual {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 10px;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0;
+            padding: 28px 18px;
+            border-radius: 14px;
+            background: var(--ink);
+            border: 1px solid var(--line);
+            font-family: var(--code);
+            font-size: .85rem;
+        }
+        .pf-visual b { padding: 12px 6px; border: 1px solid var(--violet-edge); border-radius: 10px; color: var(--violet); font-weight: 400; }
+        .big { font: 800 clamp(4rem,12vw,8rem)/1 var(--display); color: var(--violet); text-shadow: 0 0 40px rgba(52,227,154,.35); }
+        .path { border-left: 2px solid var(--line-strong); padding-left: 26px; display: grid; gap: 18px; }
+        .path li { position: relative; }
+        .path li::before { content: ""; position: absolute; left: -33px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--violet); }
+        .path li.next::before { background: var(--ink); border: 2px solid var(--violet); }
+        .path small { color: var(--muted); margin-left: 8px; }
+        .js .reveal { opacity: 0; transform: translateY(20px); transition: .6s; }
+        .js .reveal.in { opacity: 1; transform: none; }
+        .menu { display: none; background: none; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--text); padding: 6px 14px; }
+        @media(max-width:680px) {
+            header > nav, .nav-inner { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; }
+            .js .menu { display: block; }
+            .js header .nav-links { display: none; }
+            .js header.open .nav-links { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+            header.open nav { width: 100%; }
+            .pf-visual { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- FAKERX PREMIUM SKILLS PAGE UPGRADE -->
+    <style>
+        .hero h1 {
+            background: linear-gradient(110deg, #eaf5ef 15%, #34e39a 48%, #b5ffda 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: skillTitleGlow 7s linear infinite;
+        }
+        @keyframes skillTitleGlow { to { background-position: 200% center; } }
+
+        .hero .eyebrow {
+            box-shadow: 0 0 22px rgba(52, 227, 154, .09);
+            transition: box-shadow .3s, transform .3s;
+        }
+        .hero .eyebrow:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 28px rgba(52, 227, 154, .2);
+        }
+
+        main section:not(.hero) { position: relative; isolation: isolate; }
+        main section:not(.hero)::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: min(1120px, 91%);
+            height: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, rgba(52,227,154,.2), transparent);
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .35s,
+                        box-shadow .35s, background .35s;
+        }
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(52,227,154,.12), transparent 65%);
+            transition: opacity .35s;
+            pointer-events: none;
+        }
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(52,227,154,.55);
+            box-shadow: 0 20px 45px rgba(0,0,0,.28), 0 0 25px rgba(52,227,154,.07);
+        }
+        .card:hover::before { opacity: 1; }
+        .js .reveal.in:hover { transform: translateY(-7px); }
+
+        .card .icon { transition: transform .35s, box-shadow .35s, background .35s; }
+        .card:hover .icon {
+            transform: translateY(-4px) rotate(-5deg);
+            background: rgba(52,227,154,.16);
+            box-shadow: 0 0 22px rgba(52,227,154,.15);
+        }
+
+        .tags span {
+            transition: transform .25s, border-color .25s, color .25s, background .25s;
+        }
+        .tags span:hover {
+            transform: translateY(-3px);
+            border-color: var(--violet);
+            color: var(--violet);
+            background: rgba(52,227,154,.1);
+        }
+
+        .section-label { transition: border-color .3s, box-shadow .3s; }
+        section:hover > .container > .section-label {
+            border-color: rgba(52,227,154,.65);
+            box-shadow: 0 0 18px rgba(52,227,154,.08);
+        }
+
+        .big { display: inline-block; animation: metricFloat 4s ease-in-out infinite; }
+        @keyframes metricFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .notice {
+            border: 1px solid rgba(52,227,154,.2);
+            border-left: 3px solid var(--violet);
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .notice:hover {
+            border-color: rgba(52,227,154,.5);
+            box-shadow: 0 10px 30px rgba(52,227,154,.06);
+        }
+
+        .nav-links a { position: relative; }
+        .nav-links a:not(.nav-contact)::after {
+            content: "";
+            position: absolute;
+            left: 15px;
+            right: 15px;
+            bottom: 3px;
+            height: 1px;
+            background: var(--violet);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s;
+        }
+        .nav-links a:not(.nav-contact):hover::after,
+        .nav-links a.active::after { transform: scaleX(1); }
+
+        .back-link { transition: color .25s, transform .25s; }
+        .back-link:hover { transform: translateX(5px); }
+
+        footer { position: relative; }
+        footer::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            width: 35%;
+            height: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--violet), transparent);
+        }
+
+        @media (max-width: 680px) {
+            .card:hover { transform: translateY(-3px); }
+            .js .reveal.in:hover { transform: translateY(-3px); }
+            .hero h1 { background-size: 150% auto; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero h1, .big { animation: none; }
+        }
+    </style>
 </head>
 
 <body>
-
 <header>
     <nav class="container">
         <a href="/" class="logo" aria-label="FakerX home">FAKER<span>X</span></a>
-
         <ul class="nav-links">
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
@@ -614,17 +713,10 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
 </header>
 
 <main>
-
     <section class="hero">
         <div class="container">
-            <div class="eyebrow">
-                &gt; TECHNICAL SKILLS / FAKERX
-            </div>
-
-            <h1>
-                My Technical <span>Toolkit.</span>
-            </h1>
-
+            <div class="eyebrow">&gt; TECHNICAL SKILLS / FAKERX</div>
+            <h1>My Technical <span>Toolkit.</span></h1>
             <p>
                 My technical toolkit is focused on Python automation,
                 AI-powered applications, API integrations, backend
@@ -632,314 +724,204 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
                 these capabilities through professional training
                 and hands-on projects.
             </p>
-
             <a class="back-link" href="/">← Back to Home</a>
         </div>
     </section>
-<section><div class="container"><div class="section-label">Full-stack toolkit</div><h2>Newly added skills</h2><div class="grid"><article class="card"><h3>Frontend</h3><div class="tags"><span>HTML</span><span>CSS</span><span>Frontend development</span><span>Frontend-backend integration</span></div></article><article class="card"><h3>Backend</h3><div class="tags"><span>REST APIs</span><span>Authentication</span><span>Application architecture</span><span>FastAPI</span></div></article><article class="card"><h3>Databases</h3><div class="tags"><span>PostgreSQL</span><span>MongoDB</span><span>SQLite</span><span>SQL</span><span>SQLAlchemy</span><span>Database management</span></div></article><article class="card"><h3>Automation</h3><div class="tags"><span>Python automation</span><span>Web scraping</span><span>Selenium</span><span>API integration</span></div></article><article class="card"><h3>DevOps and deployment</h3><div class="tags"><span>Linux</span><span>Ubuntu Server</span><span>Uvicorn</span><span>systemd</span><span>Nginx</span><span>Reverse proxy</span><span>Server administration</span></div></article></div></div></section>
-<section><div class="container"><div class="section-label">Problem solving</div><h2>Data structures and algorithms</h2><p class="big">100+</p><p class="section-description">DSA problems solved, with core theory studied.</p><div class="tags"><span>Arrays</span><span>Strings</span><span>Hashing</span><span>Sets</span><span>Sorting</span><span>Two pointers</span><span>Recursion</span><span>Binary search</span></div></div></section>
-<section><div class="container"><div class="section-label">AI engineering</div><h2>AI foundations in practice</h2><div class="grid"><article class="card"><h3>Foundations</h3><div class="tags"><span>AI fundamentals</span><span>Machine learning</span><span>Deep learning</span><span>Neural networks</span></div></article><article class="card"><h3>LLM integration</h3><div class="tags"><span>AI APIs</span><span>Prompts and responses</span><span>Ollama</span><span>Python integration</span></div></article><article class="card"><h3>Applied AI</h3><div class="tags"><span>AI automation</span><span>Document processing</span><span>RAG fundamentals</span></div></article></div></div></section>
 
+    <section>
+        <div class="container">
+            <div class="section-label">Full-stack toolkit</div>
+            <h2>Newly added skills</h2>
+            <div class="grid">
+                <article class="card"><h3>Frontend</h3><div class="tags"><span>HTML</span><span>CSS</span><span>Frontend development</span><span>Frontend-backend integration</span></div></article>
+                <article class="card"><h3>Backend</h3><div class="tags"><span>REST APIs</span><span>Authentication</span><span>Application architecture</span><span>FastAPI</span></div></article>
+                <article class="card"><h3>Databases</h3><div class="tags"><span>PostgreSQL</span><span>MongoDB</span><span>SQLite</span><span>SQL</span><span>SQLAlchemy</span><span>Database management</span></div></article>
+                <article class="card"><h3>Automation</h3><div class="tags"><span>Python automation</span><span>Web scraping</span><span>Selenium</span><span>API integration</span></div></article>
+                <article class="card"><h3>DevOps and deployment</h3><div class="tags"><span>Linux</span><span>Ubuntu Server</span><span>Uvicorn</span><span>systemd</span><span>Nginx</span><span>Reverse proxy</span><span>Server administration</span></div></article>
+            </div>
+        </div>
+    </section>
 
-    <!-- PROGRAMMING -->
+    <section>
+        <div class="container">
+            <div class="section-label">Problem solving</div>
+            <h2>Data structures and algorithms</h2>
+            <p class="big">100+</p>
+            <p class="section-description">DSA problems solved, with core theory studied.</p>
+            <div class="tags"><span>Arrays</span><span>Strings</span><span>Hashing</span><span>Sets</span><span>Sorting</span><span>Two pointers</span><span>Recursion</span><span>Binary search</span></div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-label">AI engineering</div>
+            <h2>AI foundations in practice</h2>
+            <div class="grid">
+                <article class="card"><h3>Foundations</h3><div class="tags"><span>AI fundamentals</span><span>Machine learning</span><span>Deep learning</span><span>Neural networks</span></div></article>
+                <article class="card"><h3>LLM integration</h3><div class="tags"><span>AI APIs</span><span>Prompts and responses</span><span>Ollama</span><span>Python integration</span></div></article>
+                <article class="card"><h3>Applied AI</h3><div class="tags"><span>AI automation</span><span>Document processing</span><span>RAG fundamentals</span></div></article>
+            </div>
+        </div>
+    </section>
+
     <section>
         <div class="container">
             <div class="section-label">01 / PROGRAMMING</div>
             <h2>Python Development</h2>
-            <p class="section-description">
-                Core programming capabilities used to build automation
-                scripts, web applications, and reusable systems.
-            </p>
-
+            <p class="section-description">Core programming capabilities used to build automation scripts, web applications, and reusable systems.</p>
             <div class="grid">
                 <article class="card">
                     <div class="icon">🐍</div>
                     <h3>Python Fundamentals & OOP</h3>
-                    <p>
-                        Functions, classes, object-oriented programming,
-                        exceptions, file operations, JSON, CSV,
-                        logging, and reusable code.
-                    </p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>OOP</span>
-                        <span>Exception Handling</span>
-                        <span>Logging</span>
-                    </div>
+                    <p>Functions, classes, object-oriented programming, exceptions, file operations, JSON, CSV, logging, and reusable code.</p>
+                    <div class="tags"><span>Python</span><span>OOP</span><span>Exception Handling</span><span>Logging</span></div>
                     <span class="level">Applied in projects</span>
                 </article>
-
                 <article class="card">
                     <div class="icon">⚙️</div>
                     <h3>Automation Engineering</h3>
-                    <p>
-                        Building repeatable workflows, handling failures,
-                        processing data, managing retries, and working
-                        with files and external services.
-                    </p>
-                    <div class="tags">
-                        <span>Requests</span>
-                        <span>Selenium</span>
-                        <span>BeautifulSoup</span>
-                        <span>Pathlib</span>
-                    </div>
+                    <p>Building repeatable workflows, handling failures, processing data, managing retries, and working with files and external services.</p>
+                    <div class="tags"><span>Requests</span><span>Selenium</span><span>BeautifulSoup</span><span>Pathlib</span></div>
                     <span class="level">Applied in projects</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- AI -->
     <section>
         <div class="container">
             <div class="section-label">02 / AI AUTOMATION</div>
             <h2>AI & Application Integrations</h2>
-            <p class="section-description">
-                Connecting language models and external services
-                to Python applications and automated workflows.
-            </p>
-
+            <p class="section-description">Connecting language models and external services to Python applications and automated workflows.</p>
             <div class="grid">
                 <article class="card">
                     <div class="icon">🤖</div>
                     <h3>AI Application Development</h3>
-                    <p>
-                        Integrating language models, preparing prompts,
-                        validating structured outputs, and connecting
-                        AI responses with application logic.
-                    </p>
-                    <div class="tags">
-                        <span>LLM APIs</span>
-                        <span>Prompting</span>
-                        <span>Pydantic</span>
-                        <span>Ollama</span>
-                    </div>
+                    <p>Integrating language models, preparing prompts, validating structured outputs, and connecting AI responses with application logic.</p>
+                    <div class="tags"><span>LLM APIs</span><span>Prompting</span><span>Pydantic</span><span>Ollama</span></div>
                     <span class="level">Practical implementation</span>
                 </article>
-
                 <article class="card">
                     <div class="icon">💬</div>
                     <h3>Messaging & Webhooks</h3>
-                    <p>
-                        Building a WhatsApp AI assistant using a Flask
-                        webhook, incoming-message handling, knowledge
-                        retrieval, and automated responses.
-                    </p>
-                    <div class="tags">
-                        <span>WhatsApp Cloud API</span>
-                        <span>Flask</span>
-                        <span>Webhooks</span>
-                    </div>
+                    <p>Building a WhatsApp AI assistant using a Flask webhook, incoming-message handling, knowledge retrieval, and automated responses.</p>
+                    <div class="tags"><span>WhatsApp Cloud API</span><span>Flask</span><span>Webhooks</span></div>
                     <span class="level">Implemented in a project</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- APIS -->
     <section>
         <div class="container">
             <div class="section-label">03 / API INTEGRATIONS</div>
             <h2>Connecting Different Systems</h2>
-            <p class="section-description">
-                Communicating with external services using HTTP,
-                processing responses, and handling API failures.
-            </p>
-
+            <p class="section-description">Communicating with external services using HTTP, processing responses, and handling API failures.</p>
             <div class="grid">
                 <article class="card">
                     <div class="icon">🔗</div>
                     <h3>REST API Development & Consumption</h3>
-                    <p>
-                        Making HTTP requests, handling status codes,
-                        parsing JSON, validating data, and implementing
-                        timeouts, retries, and rate-limit handling.
-                    </p>
-                    <div class="tags">
-                        <span>HTTP</span>
-                        <span>REST</span>
-                        <span>Requests</span>
-                        <span>JSON</span>
-                    </div>
+                    <p>Making HTTP requests, handling status codes, parsing JSON, validating data, and implementing timeouts, retries, and rate-limit handling.</p>
+                    <div class="tags"><span>HTTP</span><span>REST</span><span>Requests</span><span>JSON</span></div>
                     <span class="level">Applied in projects</span>
                 </article>
-
                 <article class="card">
                     <div class="icon">🔄</div>
                     <h3>Application Integrations</h3>
-                    <p>
-                        Connecting Python backends with messaging
-                        platforms, AI models, and external web services
-                        through APIs and webhook workflows.
-                    </p>
-                    <div class="tags">
-                        <span>Meta Graph API</span>
-                        <span>LLM APIs</span>
-                        <span>Webhooks</span>
-                    </div>
+                    <p>Connecting Python backends with messaging platforms, AI models, and external web services through APIs and webhook workflows.</p>
+                    <div class="tags"><span>Meta Graph API</span><span>LLM APIs</span><span>Webhooks</span></div>
                     <span class="level">Project-based experience</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- BACKEND -->
     <section>
         <div class="container">
             <div class="section-label">04 / BACKEND DEVELOPMENT</div>
             <h2>Server-Side Engineering</h2>
-
             <div class="grid">
                 <article class="card">
                     <div class="icon">🌐</div>
                     <h3>Flask & Web Applications</h3>
-                    <p>
-                        Routing, Jinja2 templates, request handling,
-                        authentication, sessions, SQLAlchemy models,
-                        and application structure.
-                    </p>
-                    <div class="tags">
-                        <span>Flask</span>
-                        <span>Jinja2</span>
-                        <span>SQLAlchemy</span>
-                    </div>
+                    <p>Routing, Jinja2 templates, request handling, authentication, sessions, SQLAlchemy models, and application structure.</p>
+                    <div class="tags"><span>Flask</span><span>Jinja2</span><span>SQLAlchemy</span></div>
                     <span class="level">Built Flask applications</span>
                 </article>
-
                 <article class="card">
                     <div class="icon">⚡</div>
                     <h3>FastAPI</h3>
-                    <p>
-                        Application routing, request handling, templates, and deployment with Uvicorn.
-                    </p>
-                    <div class="tags">
-                        <span>FastAPI</span>
-                        <span>Uvicorn</span>
-                        <span>Jinja2</span>
-                    </div>
+                    <p>Application routing, request handling, templates, and deployment with Uvicorn.</p>
+                    <div class="tags"><span>FastAPI</span><span>Uvicorn</span><span>Jinja2</span></div>
                     <span class="level">Used in deployment</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- DATABASES -->
     <section>
         <div class="container">
             <div class="section-label">05 / DATABASES</div>
             <h2>Data Storage & Persistence</h2>
-
             <div class="grid">
                 <article class="card">
                     <div class="icon">🗄️</div>
                     <h3>SQL & SQLite</h3>
-                    <p>
-                        Working with relational data, storing application
-                        records, and using SQLite for local application
-                        persistence.
-                    </p>
-                    <div class="tags">
-                        <span>SQLite</span>
-                        <span>SQL</span>
-                    </div>
+                    <p>Working with relational data, storing application records, and using SQLite for local application persistence.</p>
+                    <div class="tags"><span>SQLite</span><span>SQL</span></div>
                     <span class="level">Used in projects</span>
                 </article>
-
                 <article class="card">
                     <div class="icon">🧩</div>
                     <h3>ORM & Data Models</h3>
-                    <p>
-                        Using SQLAlchemy models to represent application
-                        entities and connect Python application logic
-                        with persistent database records.
-                    </p>
-                    <div class="tags">
-                        <span>SQLAlchemy</span>
-                        <span>Models</span>
-                        <span>CRUD Concepts</span>
-                    </div>
+                    <p>Using SQLAlchemy models to represent application entities and connect Python application logic with persistent database records.</p>
+                    <div class="tags"><span>SQLAlchemy</span><span>Models</span><span>CRUD Concepts</span></div>
                     <span class="level">Applied in Flask projects</span>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- CYBERSECURITY -->
     <section>
         <div class="container">
             <div class="section-label">06 / NETWORKING & CYBERSECURITY</div>
             <h2>Security Learning Path</h2>
-
             <div class="grid">
                 <article class="card">
                     <div class="icon">🌐</div>
                     <h3>Networking & Web Protocols</h3>
-                    <p>
-                        Developing knowledge of HTTP communication,
-                        client-server architecture, API requests,
-                        webhooks, and the network fundamentals
-                        needed for application security.
-                    </p>
-                    <div class="tags">
-                        <span>HTTP</span>
-                        <span>Client-Server</span>
-                        <span>API Communication</span>
-                    </div>
+                    <p>Developing knowledge of HTTP communication, client-server architecture, API requests, webhooks, and the network fundamentals needed for application security.</p>
+                    <div class="tags"><span>HTTP</span><span>Client-Server</span><span>API Communication</span></div>
                     <span class="level">Continuing to develop</span>
                 </article>
-
                 <article class="card">
                     <div class="icon">🔐</div>
                     <h3>Application Security</h3>
-                    <p>
-                        Building toward practical security testing,
-                        authentication analysis, API security,
-                        and vulnerability research in authorized
-                        environments.
-                    </p>
-                    <div class="tags">
-                        <span>API Security</span>
-                        <span>Authentication</span>
-                        <span>Security Labs</span>
-                    </div>
+                    <p>Building toward practical security testing, authentication analysis, API security, and vulnerability research in authorized environments.</p>
+                    <div class="tags"><span>API Security</span><span>Authentication</span><span>Security Labs</span></div>
                     <span class="level">Learning and developing</span>
                 </article>
             </div>
-
             <div class="notice">
-                I distinguish established project experience from
-                technologies and security disciplines I am still learning.
-                I will add specific security tools as I gain and verify
-                hands-on experience with them.
+                I distinguish established project experience from technologies and security disciplines I am still learning.
+                I will add specific security tools as I gain and verify hands-on experience with them.
             </div>
         </div>
     </section>
 
-    <!-- TOOLS -->
     <section>
         <div class="container">
             <div class="section-label">07 / DEVELOPMENT TOOLS</div>
             <h2>Tools & Workflow</h2>
-
             <div class="card">
-                <p>
-                    My development workflow uses an editor, isolated
-                    Python environments, command-line tools, API
-                    testing, and project-specific dependencies.
-                </p>
-
+                <p>My development workflow uses an editor, isolated Python environments, command-line tools, API testing, and project-specific dependencies.</p>
                 <div class="tags">
-                    <span>VS Code</span>
-                    <span>Git — Workflow</span>
-                    <span>GitHub — Portfolio Hosting</span>
-                    <span>Python venv</span>
-                    <span>PowerShell</span>
-                    <span>Ollama</span>
+                    <span>VS Code</span><span>Git — Workflow</span><span>GitHub — Portfolio Hosting</span>
+                    <span>Python venv</span><span>PowerShell</span><span>Ollama</span>
                 </div>
             </div>
         </div>
     </section>
-
 </main>
 
 <footer>
@@ -951,14 +933,46 @@ header.open nav{width:100%}.pf-visual{grid-template-columns:1fr}}
 </footer>
 
 <script>
-(()=>{document.documentElement.classList.add('js');
-const h=document.querySelector('header'),row=h&&(h.querySelector('.nav-inner')||h.querySelector('nav'));
-if(row){const b=document.createElement('button');b.className='menu';b.type='button';b.textContent='Menu';
-b.setAttribute('aria-expanded','false');b.onclick=()=>b.setAttribute('aria-expanded',h.classList.toggle('open'));
-row.insertBefore(b,row.children[1]||null);}
-if(!('IntersectionObserver' in window))return;
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target);}}),{threshold:.05});
-document.querySelectorAll('main section:not(.hero) .card,.skill-card,.project-card,.section-heading,.path li').forEach(el=>{el.classList.add('reveal');o.observe(el);});
+(() => {
+    document.documentElement.classList.add('js');
+
+    const header = document.querySelector('header');
+    const nav = header?.querySelector('nav');
+
+    if (header && nav) {
+        const menuButton = document.createElement('button');
+        menuButton.className = 'menu';
+        menuButton.type = 'button';
+        menuButton.textContent = 'Menu';
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Toggle navigation');
+
+        menuButton.addEventListener('click', () => {
+            const isOpen = header.classList.toggle('open');
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        nav.insertBefore(menuButton, nav.querySelector('.nav-links'));
+    }
+
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.05 });
+
+    document.querySelectorAll('main section:not(.hero) .card').forEach(element => {
+        element.classList.add('reveal');
+        observer.observe(element);
+    });
 })();
 </script>
 </body>

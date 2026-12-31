@@ -714,5 +714,62 @@ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targe
 document.querySelectorAll('main section:not(.hero) .card,.skill-card,.project-card,.section-heading,.path li').forEach(el=>{el.classList.add('reveal');o.observe(el);});
 })();
 </script>
+
+<!-- fakerx-contact-premium -->
+<style>
+/* Visual-only premium motion: original copy, links and contact details remain unchanged. */
+.contact-card{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:linear-gradient(145deg,rgba(16,32,26,.98),rgba(7,17,12,.98));
+  box-shadow:0 24px 80px rgba(0,0,0,.34),0 0 55px rgba(52,227,154,.07);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.contact-card::before{
+  content:""; position:absolute; inset:-1px; z-index:-1; pointer-events:none;
+  background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(52,227,154,.13),transparent 48%);
+  opacity:0; transition:opacity .35s ease;
+}
+.contact-card:hover{border-color:rgba(52,227,154,.42);box-shadow:0 28px 90px rgba(0,0,0,.42),0 0 65px rgba(52,227,154,.10)}
+.contact-card:hover::before{opacity:1}
+.hero .eyebrow{animation:contactRise .7s both}
+.hero h1{animation:contactRise .8s .08s both}
+.hero p{animation:contactRise .8s .16s both}
+@keyframes contactRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.avatar{position:relative;transition:transform .35s ease,box-shadow .35s ease}
+.avatar::after{content:"";position:absolute;inset:-8px;border:1px solid rgba(52,227,154,.35);border-radius:50%;animation:avatarPulse 3s ease-out infinite}
+@keyframes avatarPulse{0%{transform:scale(.9);opacity:.7}75%,100%{transform:scale(1.22);opacity:0}}
+.contact-card:hover .avatar{transform:translateY(-3px);box-shadow:0 0 0 8px var(--violet-soft),0 0 28px rgba(52,227,154,.2)}
+.detail{position:relative;transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.detail:hover{transform:translateX(5px);border-color:var(--violet-edge);background:#14271e;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.detail-value a{transition:color .2s,text-shadow .2s}
+.detail-value a:hover{color:#8dffc9;text-shadow:0 0 16px rgba(52,227,154,.25)}
+.buttons .btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.buttons .btn::after{content:"";position:absolute;top:-70%;left:-45%;width:35%;height:240%;transform:rotate(25deg);background:rgba(255,255,255,.22);transition:left .55s ease}
+.buttons .btn:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.buttons .btn:hover::after{left:130%}
+.contact-card .note{transition:color .25s ease}
+.contact-card:hover .note{color:var(--soft)}
+footer{position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;top:0;left:-30%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--violet),transparent);animation:footerSweep 7s linear infinite}
+@keyframes footerSweep{to{left:110%}}
+@media(max-width:680px){.detail:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){
+ .contact-card,.avatar,.detail,.buttons .btn,footer::before{animation:none!important;transition:none!important}
+ .hero .eyebrow,.hero h1,.hero p{animation:none!important}
+}
+</style>
+<script>
+(()=>{
+ const card=document.querySelector('.contact-card');
+ if(card){
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect();
+   card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+   card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+ }
+})();
+</script>
+
 </body>
 </html>

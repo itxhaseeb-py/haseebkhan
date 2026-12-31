@@ -1091,5 +1091,108 @@ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targe
 document.querySelectorAll('main section:not(.hero) .card,.skill-card,.project-card,.section-heading,.path li').forEach(el=>{el.classList.add('reveal');o.observe(el);});
 })();
 </script>
+
+<!-- fakerx-about-premium-effects -->
+<style>
+/* Premium motion and depth — visual enhancements only */
+html { scroll-padding-top: 84px; }
+body { overflow-x: hidden; }
+header { box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+.logo { transition: transform .25s ease, text-shadow .25s ease; }
+.logo:hover { transform: translateY(-2px); text-shadow: 0 0 22px rgba(52,227,154,.35); }
+.nav-links a { position: relative; }
+.nav-links a:not(.nav-contact)::after {
+  content:""; position:absolute; left:15px; right:15px; bottom:3px;
+  height:1px; background:var(--violet); transform:scaleX(0);
+  transform-origin:left; transition:transform .25s ease;
+}
+.nav-links a:not(.nav-contact):hover::after,
+.nav-links a.active::after { transform:scaleX(1); }
+.hero { position:relative; isolation:isolate; }
+.hero::after {
+  content:""; position:absolute; width:360px; height:360px; right:4%; top:5%;
+  z-index:-1; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle,rgba(52,227,154,.10),transparent 68%);
+  filter:blur(10px); animation:fakerx-orbit 9s ease-in-out infinite alternate;
+}
+@keyframes fakerx-orbit { from{transform:translate3d(0,-8px,0) scale(.92)} to{transform:translate3d(-24px,18px,0) scale(1.08)} }
+.hero h1 span {
+  display:inline-block;
+  background:linear-gradient(100deg,#34e39a,#a5ffd2,#34e39a);
+  background-size:200% auto; -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; animation:fakerx-gradient 5s linear infinite;
+}
+@keyframes fakerx-gradient { to{background-position:200% center} }
+.hero .tag { box-shadow:0 0 24px rgba(52,227,154,.08); }
+.back-link { transition:transform .2s ease,color .2s ease; }
+.back-link:hover { transform:translateX(-4px); }
+.card,.skill-card,.project-card,.about-note,.career-card,.contact-card {
+  position:relative; isolation:isolate; overflow:hidden;
+}
+.card::before,.skill-card::before,.project-card::before,.about-note::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(52,227,154,.10),transparent 48%);
+  opacity:0; transition:opacity .25s ease;
+}
+.card:hover::before,.skill-card:hover::before,.project-card:hover::before,.about-note:hover::before { opacity:1; }
+.card:hover,.skill-card:hover,.project-card:hover {
+  transform:translateY(-5px); border-color:rgba(52,227,154,.55);
+  box-shadow:0 22px 48px rgba(0,0,0,.28),0 0 28px rgba(52,227,154,.06);
+}
+.icon,.skill-icon { transition:transform .3s ease,box-shadow .3s ease; }
+.card:hover .icon,.skill-card:hover .skill-icon {
+  transform:translateY(-3px) rotate(-5deg);
+  box-shadow:0 0 24px rgba(52,227,154,.16);
+}
+.tags span { transition:transform .2s ease,border-color .2s ease,color .2s ease; }
+.tags span:hover { transform:translateY(-2px); border-color:var(--violet-edge); color:var(--violet); }
+.btn { position:relative; overflow:hidden; }
+.btn::after {
+  content:""; position:absolute; top:-80%; left:-45%; width:35%; height:260%;
+  transform:rotate(22deg); background:rgba(255,255,255,.16);
+  transition:left .55s ease; pointer-events:none;
+}
+.btn:hover::after { left:125%; }
+.section-label { box-shadow:0 0 22px rgba(52,227,154,.05); }
+.path li { transition:transform .25s ease,color .25s ease; }
+.path li:hover { transform:translateX(5px); color:var(--text); }
+.detail { transition:transform .22s ease,border-color .22s ease,background .22s ease; }
+.detail:hover { transform:translateX(4px); border-color:var(--violet-edge); }
+footer { background:linear-gradient(180deg,transparent,rgba(52,227,154,.025)); }
+.fakerx-scroll-progress {
+  position:fixed; top:0; left:0; width:0; height:3px; z-index:1000;
+  background:linear-gradient(90deg,#34e39a,#a5ffd2);
+  box-shadow:0 0 12px rgba(52,227,154,.5); pointer-events:none;
+}
+@media (max-width:680px) {
+  .hero::after { width:220px; height:220px; right:-65px; top:0; }
+  .card:hover,.skill-card:hover,.project-card:hover { transform:translateY(-2px); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero h1 span,.hero::after { animation:none; }
+}
+</style>
+<script>
+(()=> {
+  const progress=document.createElement('div');
+  progress.className='fakerx-scroll-progress';
+  document.body.appendChild(progress);
+  const update=()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+  };
+  update(); window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+
+  document.querySelectorAll('.card,.skill-card,.project-card,.about-note').forEach(card=>{
+    card.addEventListener('pointermove',event=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',(event.clientX-r.left)+'px');
+      card.style.setProperty('--my',(event.clientY-r.top)+'px');
+    },{passive:true});
+  });
+})();
+</script>
+
 </body>
 </html>

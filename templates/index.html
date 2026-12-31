@@ -1173,6 +1173,86 @@ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targe
 document.querySelectorAll('main section:not(.hero) .card,.skill-card,.project-card,.section-heading,.path li').forEach(el=>{el.classList.add('reveal');o.observe(el);});
 })();
 </script>
+<!-- fakerx-premium -->
+<style>
+/* hero */
+section.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55;pointer-events:none}
+.hero h1{font-size:clamp(3rem,7.5vw,5.8rem)}
+.hero h1 .accent{display:block;font-size:.62em;margin-top:.2em;background:linear-gradient(90deg,var(--violet),#d8fff0,var(--violet));
+background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200%}}
+.profile-photo{width:132px;height:132px;border:3px solid transparent;
+background:linear-gradient(var(--ink),var(--ink)) padding-box,conic-gradient(var(--violet),transparent 40%,var(--mint),transparent 85%,var(--violet)) border-box;
+box-shadow:0 0 45px rgba(52,227,154,.35)}
+.profile-photo img{border-radius:50%}
+.hero-panel{border-color:var(--violet-edge);transform-style:preserve-3d;transition:transform .2s ease-out}
+.panel-status .status-light{animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 20px var(--mint)}}
+.hero-panel .code-line{animation:type .5s steps(24) both;animation-delay:calc(var(--i)*.13s + .5s)}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+/* nav and progress */
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--violet),var(--mint));z-index:99}
+/* buttons */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);transition:left .55s}
+.btn:hover::after{left:130%}
+.btn-primary{box-shadow:0 10px 30px rgba(52,227,154,.28)}
+/* sections and cards */
+main section{padding-block:104px}
+.section-heading h2,main section h2{font-size:clamp(2.1rem,4.6vw,3.4rem)}
+.intro-item{transition:background .3s}.intro-item:hover{background:var(--violet-soft)}
+.card,.skill-card,.project-card{position:relative;overflow:hidden}
+.card::before,.skill-card::before,.project-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(360px circle at var(--x,50%) var(--y,0),rgba(52,227,154,.17),transparent 65%)}
+.card:hover::before,.skill-card:hover::before,.project-card:hover::before{opacity:1}
+.skill-icon{transition:transform .35s,background .35s,color .35s}
+.skill-card:hover .skill-icon{transform:rotate(-8deg) scale(1.15);background:var(--violet);color:var(--ink)}
+.projects-grid .project-card{min-height:310px;border-radius:22px}
+.projects-grid .project-card h3{font-size:1.55rem}
+.projects-grid .featured{padding:44px;border-width:1px;box-shadow:0 0 70px rgba(52,227,154,.12)}
+.projects-grid .featured h3{font-size:clamp(2.2rem,5vw,3.6rem)}
+.pf-visual span{animation:pulse 1.6s infinite}
+.path li{transition:transform .25s}.path li:hover{transform:translateX(8px)}
+.career-card,.contact-box{border-color:var(--violet-edge);background:radial-gradient(600px 300px at 100% 0,rgba(52,227,154,.2),transparent),var(--surface)}
+.footer-links a{transition:color .2s}
+@media(max-width:680px){section.hero{min-height:0}main section{padding-block:66px}.projects-grid .featured{padding:24px}.projects-grid .project-card{min-height:0}
+.hero-buttons .btn{flex:1 1 130px;justify-content:center}}
+@media(prefers-reduced-motion:reduce){#net{display:none}.hero h1 .accent{animation:none}}
+</style>
+<script>
+(()=>{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches, $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`;},{passive:true});
+/* main actions first */
+const row=$('.hero-buttons'), main=$('.hero-buttons .btn-primary');
+if(row&&main){const c=row.querySelector('a[href="/contact"]');row.prepend(main);if(c)main.after(c);}
+$$('.code-line').forEach((l,i)=>l.style.setProperty('--i',i));
+$$('.card,.skill-card,.project-card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');}));
+const big=$('.big');
+if(big&&!still&&'IntersectionObserver' in window){const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();let s;
+const step=t=>{s??=t;const p=Math.min((t-s)/1400,1);big.textContent=Math.round(100*p)+'+';if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});o.observe(big);}
+const hero=$('section.hero');if(still||!hero)return;
+const panel=$('.hero-panel');
+if(panel&&matchMedia('(pointer:fine)').matches){panel.style.animation='none';
+hero.addEventListener('pointermove',e=>panel.style.transform=`perspective(900px) rotateY(${(e.clientX/innerWidth-.5)*10}deg) rotateX(${(.5-e.clientY/innerHeight)*8}deg)`);
+hero.addEventListener('pointerleave',()=>panel.style.transform='');}
+/* neural network background */
+const cv=document.createElement('canvas');cv.id='net';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+const g=cv.getContext('2d');let w,h,pts,on=true;
+const size=()=>{w=cv.width=hero.clientWidth;h=cv.height=hero.clientHeight;
+pts=Array.from({length:w<700?28:65},()=>({x:Math.random()*w,y:Math.random()*h,a:(Math.random()-.5)*.35,b:(Math.random()-.5)*.35}));};
+const draw=()=>{if(!on)return;g.clearRect(0,0,w,h);g.fillStyle='#34e39a';
+pts.forEach((p,i)=>{p.x+=p.a;p.y+=p.b;if(p.x<0||p.x>w)p.a*=-1;if(p.y<0||p.y>h)p.b*=-1;g.beginPath();g.arc(p.x,p.y,1.8,0,7);g.fill();
+for(const q of pts.slice(i+1)){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){g.strokeStyle=`rgba(52,227,154,${(1-d/130)*.35})`;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke();}}});
+requestAnimationFrame(draw);};
+size();addEventListener('resize',size);
+new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)draw();}).observe(hero);
+draw();
+})();
+</script>
+
 </body>
 </html>
 
