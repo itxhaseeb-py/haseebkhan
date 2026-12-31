@@ -1,24 +1,36 @@
-from fastapi import FastAPI , Request
-from fastapi.templating import Jinja2Templates
-from fastapi.staticfiles import StaticFiles
+
 from pathlib import Path
 
-app = FastAPI()
-templates = Jinja2Templates(directory="templates")
+from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
+
+# Project directories
 BASE_DIR = Path(__file__).resolve().parent
+TEMPLATES_DIR = BASE_DIR / "templates"
+STATIC_DIR = BASE_DIR / "static"
 
+
+# FastAPI application
+app = FastAPI()
+
+
+# Jinja2 templates
+templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+
+# Static files
 app.mount(
     "/static",
-    StaticFiles(directory=BASE_DIR / "static"),
+    StaticFiles(directory=str(STATIC_DIR)),
     name="static"
 )
 
 
-
-
+# Homepage
 @app.get("/")
-def home(request : Request):
+async def home(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="index.html",
@@ -26,9 +38,9 @@ def home(request : Request):
     )
 
 
-
+# About
 @app.get("/about")
-def home(request : Request):
+async def about(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="about.html",
@@ -36,10 +48,9 @@ def home(request : Request):
     )
 
 
-
-
+# Skills
 @app.get("/Skills")
-def skills(request: Request):
+async def skills(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="Skills.html",
@@ -47,12 +58,9 @@ def skills(request: Request):
     )
 
 
-
-
-
-
+# Projects
 @app.get("/projects")
-def skills(request: Request):
+async def projects(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="projects.html",
@@ -60,9 +68,9 @@ def skills(request: Request):
     )
 
 
-
+# Google verification
 @app.get("/google7daf1e08afe0f806.html")
-def google_verify(request: Request):
+async def google_verify(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="google7daf1e08afe0f806.html",
@@ -70,9 +78,9 @@ def google_verify(request: Request):
     )
 
 
-
+# Contact
 @app.get("/contact")
-def contact(request: Request):
+async def contact(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="contact.html",
